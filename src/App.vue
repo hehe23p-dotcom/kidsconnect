@@ -301,48 +301,6 @@ const advanced = [
       </details>
     </div>
   </main>
-  <footer class="shell photo-credits">
-    <details>
-      <summary>Авторы фотографий</summary>
-      <p>Иллюстративные фотографии видов спорта.</p>
-      <p>
-        Тяжёлая атлетика:
-        <a
-          href="https://unsplash.com/photos/man-lifting-barbell-in-gym-zFmorSIqLHw"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Cyan Cooper / Unsplash</a
-        >. Пауэрлифтинг:
-        <a
-          href="https://unsplash.com/photos/person-lifting-barbell-in-gym-vqDAUejnwKw"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Victor Freitas / Unsplash</a
-        >.
-      </p>
-      <p>
-        Дзюдо:
-        <a
-          href="https://commons.wikimedia.org/wiki/File:Beijing_2008-Judo-2777264688.jpg"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Shaon Diwakar</a
-        >,
-        <a
-          href="https://creativecommons.org/licenses/by-sa/2.0/"
-          target="_blank"
-          rel="noopener noreferrer"
-          >CC BY-SA 2.0</a
-        >. Борьба:
-        <a
-          href="https://commons.wikimedia.org/wiki/File:FreestyleWrestling2.jpg"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Jason M. Carter / USMC</a
-        >, public domain. Изображения отображаются с кадрированием.
-      </p>
-    </details>
-  </footer>
   <dialog
     ref="enrollment"
     class="enrollment"
