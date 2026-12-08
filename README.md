@@ -1,2 +1,2 @@
-Макет: https://www.figma.com/design/sGl8VoCN8MlHeAO3V2aarw/Integrator--Copy-
+Макет: https://www.figma.com/design/sGl8VoCN8MlHeAO3V2aarw/Integrator
 Оригинал: https://www.figma.com/design/IFhXTXNatqTXHQGZ8YXgiO/Integrator
