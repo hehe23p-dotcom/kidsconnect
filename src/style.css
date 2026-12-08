@@ -603,27 +603,6 @@ details[open] > summary > img {
 .back img {
   transform: rotate(90deg);
 }
-.enrollment {
-  border: 0;
-  border-top: 3px solid var(--wine);
-  border-radius: 12px;
-  max-width: 500px;
-  padding: 30px;
-  color: #333;
-}
-.enrollment::backdrop {
-  background: #2f050f66;
-}
-.enrollment p {
-  margin: 20px 0;
-  line-height: 1.6;
-}
-.enrollment .primary {
-  white-space: normal;
-}
-.enrollment .light-button {
-  margin-top: 16px;
-}
 @media (min-width: 1550px) {
   .schedule {
     flex-wrap: nowrap;
@@ -976,36 +955,4 @@ details[open] > summary > img {
     line-height: 1.5;
   }
 }
-/* Photographs replace the original Figma placeholders. */
-.placeholder.photo-frame {
-  border-radius: 12px;
-  overflow: hidden;
-}
-.placeholder.photo-frame > img,
-.activity .placeholder.photo-frame > img {
-  position: static;
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-  object-position: center;
-  transform: none;
-}
-.photo-credits {
-  margin-bottom: 24px;
-  color: #666;
-  font-size: 12px;
-  line-height: 1.6;
-}
-.photo-credits p {
-  margin-top: 8px;
-}
-.photo-credits a {
-  text-decoration: underline;
-}
-@media (max-width: 540px) {
-  .detail-card .photo-frame {
-    align-self: center;
-  }
-}
+

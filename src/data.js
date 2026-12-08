@@ -15,15 +15,6 @@ const nodes = [
 export const activities = nodes.map((node, i) => ({
   id: String(i + 1),
   node,
-  photo: `${import.meta.env.BASE_URL}photos/${i < 3 ? "weightlifting" : i === 3 ? "powerlifting" : i % 2 === 0 ? "judo" : "wrestling"}.jpg`,
-  photoAlt:
-    i < 3
-      ? "Спортсмен поднимает штангу над головой"
-      : i === 3
-        ? "Силовая тренировка со штангой"
-        : i % 2 === 0
-          ? "Спортсменки в белом и синем кимоно на татами"
-          : "Поединок борцов на спортивном ковре",
   group: i < 4 ? 0 : 1 + Math.floor((i - 4) / 2),
   title:
     i < 3
@@ -86,3 +77,4 @@ export const categories = [
   "Лёгкая атлетика и гимнастика",
   "Физкультура",
 ];
+

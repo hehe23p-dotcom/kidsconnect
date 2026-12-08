@@ -10,29 +10,16 @@ const query = ref(""),
   genders = ref(["Мужской", "Женский"]),
   category = ref(""),
   mobileFilters = ref(false);
-const hash = ref(location.hash),
-  enrollment = ref(null);
+const hash = ref(location.hash);
 function route() {
   hash.value = location.hash;
   window.scrollTo(0, 0);
 }
 onMounted(() => window.addEventListener("hashchange", route));
 onUnmounted(() => window.removeEventListener("hashchange", route));
-const selected = computed(() =>
-  activities.find((a) => "#/activity/" + a.id === hash.value),
-);
-const detail = computed(
-  () => !!selected.value || hash.value === "#/activity/demo",
-);
-const isReference = computed(
-  () => !selected.value || selected.value.id === "1",
-);
-const title = computed(() =>
-  isReference.value
-    ? "Лёгкая атлетика (в Юбилейном мкр.)"
-    : selected.value.title + " " + selected.value.subtitle,
-);
-const item = computed(() => selected.value || activities[0]);
+const detail = computed(() => hash.value === "#/activity/1");
+const title = "Лёгкая атлетика (в Юбилейном мкр.)";
+const item = activities[0];
 const filtered = computed(() =>
   activities.filter(
     (a) =>
@@ -55,13 +42,7 @@ const groups = computed(() =>
     }))
     .filter((g) => g.items.length),
 );
-const mapUrl = computed(
-  () =>
-    "https://yandex.ru/maps/?text=" +
-    encodeURIComponent(
-      detail.value ? item.value.address : "Иркутск детские спортивные секции",
-    ),
-);
+
 const fields = [
   "Обязательные предметы области",
   "Вариативные предметные области",
@@ -122,16 +103,11 @@ const advanced = [
           </button>
         </div>
       </div>
-      <a
-        class="light-button map-link"
-        :href="mapUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        >На карте<DesignIcon
+      <button type="button" class="light-button map-link">На карте<DesignIcon
           :node="detail ? '355:419' : '10:82'"
           name="imgGroup"
           kind="pin"
-      /></a>
+      /></button>
     </div>
     <template v-if="!detail">
       <button
@@ -186,14 +162,11 @@ const advanced = [
       <h1>{{ title }}</h1>
       <section class="panel detail-card">
         <img
-          v-if="isReference"
+         
           class="detail-photo"
           :src="asset('355:419', 'imgFrame325', 'png')"
           alt="Дети на старте беговой дорожки"
         />
-        <div v-else class="placeholder photo-frame">
-          <img :src="item.photo" :alt="item.photoAlt" />
-        </div>
         <div class="detail-card-body">
           <div class="card-top">
             <span class="badge outline">Набор открыт</span
@@ -216,7 +189,7 @@ const advanced = [
               }}
             </p>
           </div>
-          <button class="primary enroll" @click="enrollment.showModal()">
+          <button class="primary enroll" type="button">
             Записаться
           </button>
         </div>
@@ -257,17 +230,13 @@ const advanced = [
       </section>
       <section class="panel description">
         <h2>Описание</h2>
-        <p v-if="isReference">
+        <p>
           Легкая атлетика - олимпийский вид спорта, объединяющий беговые виды,
           спортивную ходьбу , технические виды (прыжки и метания), многоборья,
           пробеги (бег по шоссе), кроссы (бег по пересеченной местности).
         </p>
-        <p v-else>
-          {{ item.title }}. Информация о программе и расписании уточняется в
-          {{ item.venue }}.
-        </p>
       </section>
-      <details v-if="isReference" class="panel program" open>
+      <details class="panel program" open>
         <summary>
           <h2>Содержание программы</h2>
           <img :src="asset('355:419', 'imgGroup330')" alt="" />
@@ -301,26 +270,5 @@ const advanced = [
       </details>
     </div>
   </main>
-  <dialog
-    ref="enrollment"
-    class="enrollment"
-    @click="
-      (e) => {
-        if (e.target === enrollment) enrollment.close();
-      }
-    "
-  >
-    <h2>Запись на занятие</h2>
-    <p>
-      Это учебная версия каталога. Для записи свяжитесь с организацией
-      {{ item.venue }}.
-    </p>
-    <a
-      class="primary"
-      href="https://posleurokov.ru/irkutsk/61894"
-      target="_blank"
-      rel="noopener noreferrer"
-      >Открыть страницу организации</a
-    ><button class="light-button" @click="enrollment.close()">Закрыть</button>
-  </dialog>
 </template>
+

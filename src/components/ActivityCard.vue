@@ -1,17 +1,11 @@
 <script setup>
+import { asset } from "../data";
 import DesignIcon from "./DesignIcon.vue";
 defineProps({ activity: Object });
 </script>
 <template>
   <article class="activity panel">
-    <div class="placeholder photo-frame">
-      <img
-        :src="activity.photo"
-        :alt="activity.photoAlt"
-        loading="lazy"
-        decoding="async"
-      />
-    </div>
+    <div class="placeholder"><img :src="asset(activity.node, 'imgGroup330')" alt="" /></div>
     <div class="activity-body">
       <div class="card-top">
         <h3>
@@ -59,10 +53,9 @@ defineProps({ activity: Object });
             }}</span>
           </div>
         </div>
-        <a class="primary more" :href="'#/activity/' + activity.id"
-          >Подробнее</a
-        >
+        <a v-if="activity.id === '1'" class="primary more" href="#/activity/1">Подробнее</a><button v-else type="button" class="primary more">Подробнее</button>
       </div>
     </div>
   </article>
 </template>
+
